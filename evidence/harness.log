@@ -1,0 +1,13 @@
+case=swap dx=100 dy=90.661089 k_after=1000272.801673 result=ACCEPT swap
+case=zero-liquidity result=REJECT zero-liquidity
+case=fee-bound fee_units=1001 threshold=1000 result=REJECT fee-out-of-bounds
+case=lp-roundtrip deposit=(100.000000,400.000000) withdraw=(100.000000,400.000000) result=ACCEPT roundtrip
+case=large-swap dx=10000 dy=908.842297 result=ACCEPT swap
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=fee-bound final=REJECT fee-out-of-bounds expected=REJECT fee-out-of-bounds
+result case=large-swap final=ACCEPT swap expected=ACCEPT swap
+result case=lp-roundtrip final=ACCEPT roundtrip expected=ACCEPT roundtrip
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=swap final=ACCEPT swap expected=ACCEPT swap
+result case=zero-liquidity final=REJECT zero-liquidity expected=REJECT zero-liquidity
+harness=PASS
